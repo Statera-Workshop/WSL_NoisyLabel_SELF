@@ -7,7 +7,7 @@
 | Learning paradigm (method) | weakly_supervised |
 | weights_origin | workshop (trained here) |
 | evidence_level | smoke |
-| S verdict | **fail**, seed repeats 0/4 pass (see table below) |
+| S verdict | **fail** (see table below) |
 | Training / inference / checkpoint / functional validation | S check only / not_tested / not published / not_tested |
 <!-- registry:end -->
 
@@ -18,8 +18,8 @@
 ## What failed
 
 - Verdict: **fail** - not above cross entropy on the noisy labels
-- clean test top-1 (36 classes): **0.0287** (reference: 0.7713)
-- Training loss, first 10 % -> last 10 % of steps: 2.81506 -> 0.00178
+- clean test top-1 (36 classes): **0.0267** (reference: 0.8049)
+- Training loss, first 10 % -> last 10 % of steps: 2.81022 -> 0.03462
 - Our setup is a small, simplified benchmark with a fixed budget and no tuning (see the docstring of the
   script in `code/`), so the cause may be our simplification rather than the method.
 
@@ -42,16 +42,15 @@ Part of the *Physical AI* model library of **Statera-Workshop** (PAI-SG Phase 3)
 | What was run | trained here (short fixed budget) |
 | Data | Crop36, 40 % label noise |
 | Verdict | **fail** - not above cross entropy on the noisy labels |
-| Metric | clean test top-1 (36 classes) = **0.0287** (reference: chance / trivial baseline = 0.7713) |
-| Training loss, first 10 % → last 10 % | 2.81506 → 0.00178 |
-| Compute | 0.024 GPU-h on one RTX 4090, seed 777 |
-| Seed repeats (778-781) | 0/4 pass |
+| Metric | clean test top-1 (36 classes) = **0.0267** (reference: chance / trivial baseline = 0.8049) |
+| Training loss, first 10 % → last 10 % | 2.81022 → 0.03462 |
+| Compute | 0.023 GPU-h on one RTX 4090, seed 777 |
 
 ![training loss](results/curve.png)
 
 ## Notes
 
-SELF (Nguyen et al. 2020): mean teacher (0.999) with consistency (MSE, weight 1); every 500 steps the training set is filtered to samples whose temporal ensemble (alpha 0.6) of teacher predictions agrees with the noisy label; CE only on the kept samples, consistency on all; actual label noise 0.391; kept 0.027 of the training crops at the end; 4000 steps; seed 777
+SELF (Nguyen et al. 2020): mean teacher (0.999) with consistency (MSE, weight 1); every 500 steps the training set is filtered to samples whose temporal ensemble (alpha 0.6) of teacher predictions agrees with the noisy label; CE only on the kept samples, consistency on all; actual label noise 0.391; kept 0.028 of the training crops at the end; 4000 steps; seed 777
 
 ## Method and Workshop deviations
 
@@ -63,7 +62,7 @@ See the docstring at the top of `code/wsl_b.py`: it names the paper, what is imp
 # 1. data (see code/prep_*.py where present), 2. the check:
 python code/wsl_b.py --model self
 python - <<'EOF'
-import json; print(json.load(open("runs/wslb_self/result.json")))
+import json; print(json.load(open("runs/wslb_self_fix/result.json")))
 EOF
 ```
 
